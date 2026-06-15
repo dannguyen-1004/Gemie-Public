@@ -25,11 +25,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gemie.ui.components.GemieBadgeChip
+import com.example.gemie.ui.components.GemieBottomBar
 import com.example.gemie.ui.components.GemieButton
 import com.example.gemie.ui.components.GemieCircularImage
 import com.example.gemie.ui.components.GemieGemListItem
 import com.example.gemie.ui.components.GemieStatCard
 import com.example.gemie.ui.theme.GemieTheme
+
 data class ProfileStat(
     val title: String,
     val value: String
@@ -77,9 +79,11 @@ fun Screen5Profile(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-
+                GemieBottomBar(
+                    isProfile = true
+                )
             }
-        }
+        },
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier
