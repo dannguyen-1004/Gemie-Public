@@ -1,0 +1,256 @@
+package com.example.gemie.ui.screens
+
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.gemie.ui.components.GemieBadgeChip
+import com.example.gemie.ui.components.GemieBottomBar
+import com.example.gemie.ui.components.GemieButton
+import com.example.gemie.ui.components.GemieCircularImage
+import com.example.gemie.ui.components.GemieGemListItem
+import com.example.gemie.ui.components.GemieStatCard
+import com.example.gemie.ui.theme.GemieTheme
+
+data class ProfileStat(
+    val title: String,
+    val value: String
+)
+
+data class ProfileGem(
+    val title: String,
+    val description: String
+)
+
+@Composable
+fun Screen5Profile(
+    onEditProfileClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val stats = listOf(
+        ProfileStat("Points", "128"),
+        ProfileStat("Gems", "12")
+    )
+
+    val badges = listOf(
+        "Foodie",
+        "Explorer",
+        "Campus",
+        "Discount Hunter",
+        "Cafe Lover"
+    )
+
+    val recentGems = listOf(
+        ProfileGem("Hidden Cafe", "Visited yesterday"),
+        ProfileGem("Cheap Boba Spot", "Shared a discount"),
+        ProfileGem("Study Rooftop", "Added a new gem")
+    )
+
+    Scaffold(
+        modifier = modifier,
+        bottomBar = {
+            Column(
+                modifier = Modifier.padding(horizontal = 24.dp)
+            ) {
+                GemieButton(
+                    text = "Edit Profile",
+                    onClick = onEditProfileClick
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                GemieBottomBar(
+                    isProfile = true
+                )
+            }
+        },
+    ) { innerPadding ->
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            item {
+                Spacer(modifier = Modifier.height(24.dp))
+
+                ProfileHeader()
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                ProfileStatRow(stats = stats)
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                ProfileSectionTitle(title = "Achievements")
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                ProfileBadgeGrid(badges = badges)
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                ProfileSectionTitle(title = "Gem Statistics")
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                ProfileStatisticCard()
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                ProfileSectionTitle(title = "Recent Gems")
+
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+
+            items(recentGems) { gem ->
+                GemieGemListItem(
+                    title = gem.title,
+                    description = gem.description
+                )
+            }
+
+
+        }
+    }
+}
+
+@Composable
+fun ProfileHeader() {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        GemieCircularImage(
+            size = 100.dp,
+            placeholderText = "IMG"
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Text(
+            text = "John Doe",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color.Black
+        )
+
+        Spacer(modifier = Modifier.height(4.dp))
+
+        Text(
+            text = "@john1234",
+            fontSize = 14.sp,
+            color = Color.Gray
+        )
+    }
+}
+
+@Composable
+fun ProfileStatRow(stats: List<ProfileStat>) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        stats.forEach { stat ->
+            GemieStatCard(
+                title = stat.title,
+                value = stat.value,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+fun ProfileSectionTitle(title: String) {
+    Text(
+        text = title,
+        modifier = Modifier.fillMaxWidth(),
+        fontSize = 18.sp,
+        fontWeight = FontWeight.Bold,
+        color = Color.Black
+    )
+}
+
+@Composable
+fun ProfileBadgeGrid(badges: List<String>) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            badges.take(3).forEach { badge ->
+                GemieBadgeChip(text = badge)
+            }
+        }
+
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            badges.drop(3).forEach { badge ->
+                GemieBadgeChip(text = badge)
+            }
+        }
+    }
+}
+
+@Composable
+fun ProfileStatisticCard() {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, Color.LightGray, RoundedCornerShape(12.dp)),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Color.Transparent
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Text(
+                text = "You visited 12 hidden gems this month.",
+                fontSize = 15.sp,
+                color = Color.Black,
+                fontWeight = FontWeight.Medium
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = "Keep sharing gems and discounts to earn more points.",
+                fontSize = 14.sp,
+                color = Color.Gray
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, widthDp = 360, heightDp = 740)
+@Composable
+fun Screen5ProfilePreview() {
+    GemieTheme {
+        Screen5Profile(onEditProfileClick = {})
+    }
+}
