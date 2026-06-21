@@ -44,7 +44,7 @@ import com.example.gemie.ui.theme.GemieTheme
 
 @Composable
 fun Screen1Login(
-    onLoginClick: () -> Unit,
+    onLoginClick: (String, String) -> Unit,
     onNavigateToSignUp: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -133,7 +133,7 @@ fun Screen1Login(
             ) {
                 GemieButton(
                     text = "Log In",
-                    onClick = onLoginClick
+                    onClick = { onLoginClick(email, password) }
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))
@@ -194,6 +194,6 @@ fun Screen1Login(
 @Composable
 fun Screen1LoginPreview() {
     GemieTheme {
-        Screen1Login(onLoginClick = {}, onNavigateToSignUp = {})
+        Screen1Login(onLoginClick = { _, _ -> }, onNavigateToSignUp = {})
     }
 }

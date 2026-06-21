@@ -13,6 +13,12 @@ import com.example.gemie.ui.screens.Screen1Login
 import com.example.gemie.ui.screens.Screen2SignUp
 import com.example.gemie.ui.screens.Screen3Home
 import kotlinx.serialization.Serializable
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import com.example.gemie.auth.AuthViewModel
+import com.example.gemie.auth.AuthState
 
 @Serializable
 object LoginRoute
@@ -24,19 +30,28 @@ object SignUpRoute
 object HomeRoute
 
 @Composable
-fun AppNavigation() {
+fun AppNavigation(
+    authViewModel: AuthViewModel = viewModel()
+) {
     val navController = rememberNavController()
+    val authState by authViewModel.authState.collectAsState()
 
     NavHost(
         navController = navController,
         startDestination = LoginRoute
     ) {
         composable<LoginRoute> {
-            Screen1Login(
-                onLoginClick = {
+            LaunchedEffect(authState) {
+                if (authState is AuthState.Authenticated) {
                     navController.navigate(HomeRoute) {
                         popUpTo(LoginRoute) { inclusive = true }
                     }
+                }
+            }
+
+            Screen1Login(
+                onLoginClick = { email, password ->
+                    authViewModel.signIn(email, password)
                 },
                 onNavigateToSignUp = {
                     navController.navigate(SignUpRoute)
@@ -45,7 +60,18 @@ fun AppNavigation() {
         }
 
         composable<SignUpRoute> {
+            LaunchedEffect(authState) {
+                if (authState is AuthState.Authenticated) {
+                    navController.navigate(HomeRoute) {
+                        popUpTo(SignUpRoute) { inclusive = true }
+                    }
+                }
+            }
+
             Screen2SignUp(
+                onSignUpClick = { email, password ->
+                    authViewModel.signUp(email, password)
+                },
                 onBackClick = {
                     navController.popBackStack()
                 }

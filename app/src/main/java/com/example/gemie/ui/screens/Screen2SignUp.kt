@@ -55,11 +55,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gemie.ui.components.GemieTextField
 import com.example.gemie.ui.components.GemieCircularImage
+import com.example.gemie.ui.components.GemieButton
 import com.example.gemie.ui.theme.GemieTheme
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun Screen2SignUp(
+    onSignUpClick: (String, String) -> Unit,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -342,6 +344,13 @@ fun Screen2SignUp(
                         fontWeight = FontWeight.Medium
                     )
                 }
+                
+                Spacer(modifier = Modifier.height(32.dp))
+                
+                GemieButton(
+                    text = "Sign Up",
+                    onClick = { onSignUpClick(email, password) }
+                )
             }
         }
     }
@@ -351,6 +360,6 @@ fun Screen2SignUp(
 @Composable
 fun Screen2SignUpPreview() {
     GemieTheme {
-        Screen2SignUp(onBackClick = {})
+        Screen2SignUp(onSignUpClick = { _, _ -> }, onBackClick = {})
     }
 }
