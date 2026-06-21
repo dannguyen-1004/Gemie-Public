@@ -69,6 +69,7 @@ fun Screen1Login(
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val credentialManager = remember { CredentialManager.create(context) }
+    val webClientId = androidx.compose.ui.res.stringResource(R.string.default_web_client_id)
 
     Scaffold(modifier = modifier) { innerPadding ->
         Column(
@@ -197,7 +198,7 @@ fun Screen1Login(
                             try {
                                 val googleIdOption = GetGoogleIdOption.Builder()
                                     .setFilterByAuthorizedAccounts(false)
-                                    .setServerClientId(context.getString(R.string.default_web_client_id))
+                                    .setServerClientId(webClientId)
                                     .setAutoSelectEnabled(true)
                                     .build()
 
