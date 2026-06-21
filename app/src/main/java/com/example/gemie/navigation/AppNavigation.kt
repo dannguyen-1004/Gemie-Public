@@ -84,7 +84,19 @@ fun AppNavigation(
         }
 
         composable<HomeRoute> {
-            Screen3Home()
+            LaunchedEffect(authState) {
+                if (authState !is AuthState.Authenticated && authState !is AuthState.Loading) {
+                    navController.navigate(LoginRoute) {
+                        popUpTo(HomeRoute) { inclusive = true }
+                    }
+                }
+            }
+
+            Screen3Home(
+                onLogoutClick = {
+                    authViewModel.signOut()
+                }
+            )
         }
     }
 }

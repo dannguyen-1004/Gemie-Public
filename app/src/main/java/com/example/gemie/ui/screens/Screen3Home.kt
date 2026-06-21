@@ -12,16 +12,23 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.gemie.ui.theme.GemieTheme
+import androidx.compose.material3.TextButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Screen3Home(
+    onLogoutClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("gemie") }
+                title = { Text("gemie") },
+                actions = {
+                    TextButton(onClick = onLogoutClick) {
+                        Text("Logout")
+                    }
+                }
             )
         },
         modifier = modifier
@@ -41,6 +48,6 @@ fun Screen3Home(
 @Composable
 fun Screen3HomePreview() {
     GemieTheme {
-        Screen3Home()
+        Screen3Home(onLogoutClick = {})
     }
 }
