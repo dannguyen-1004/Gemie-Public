@@ -12,7 +12,20 @@
           "package_name": "com.example.gemie"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "507812158880-dt773jag9tvsj31elu2t4019qsbi7gdf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.gemie",
+            "certificate_hash": "d6415a4104c96e84ab2f494afbd3cca44c83c161"
+          }
+        },
+        {
+          "client_id": "507812158880-6se20751eunhgt06p0021bdfn1qb0svt.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyARGJa-fmRrJtstuzZKcF9GNh8I3nLZPEI"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "507812158880-6se20751eunhgt06p0021bdfn1qb0svt.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
