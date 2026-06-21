@@ -58,7 +58,8 @@ fun AppNavigation(
                 },
                 onNavigateToSignUp = {
                     navController.navigate(SignUpRoute)
-                }
+                },
+                errorMessage = (authState as? AuthState.Error)?.message
             )
         }
 
@@ -77,7 +78,8 @@ fun AppNavigation(
                 },
                 onBackClick = {
                     navController.popBackStack()
-                }
+                },
+                errorMessage = (authState as? AuthState.Error)?.message
             )
         }
 

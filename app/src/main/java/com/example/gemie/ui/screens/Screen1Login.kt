@@ -56,10 +56,12 @@ fun Screen1Login(
     onLoginClick: (String, String) -> Unit,
     onGoogleSignInClick: (String) -> Unit,
     onNavigateToSignUp: () -> Unit,
+    errorMessage: String? = null,
     modifier: Modifier = Modifier
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    var googleErrorMessage by remember { mutableStateOf<String?>(null) }
     
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -145,6 +147,15 @@ fun Screen1Login(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                if (errorMessage != null) {
+                    Text(text = errorMessage, color = Color.Red, fontSize = 14.sp, textAlign = TextAlign.Center)
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+                if (googleErrorMessage != null) {
+                    Text(text = googleErrorMessage!!, color = Color.Red, fontSize = 14.sp, textAlign = TextAlign.Center)
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+
                 GemieButton(
                     text = "Log In",
                     onClick = { onLoginClick(email, password) }
@@ -199,6 +210,7 @@ fun Screen1Login(
                                     onGoogleSignInClick(googleIdTokenCredential.idToken)
                                 }
                             } catch (e: Exception) {
+                                googleErrorMessage = e.localizedMessage ?: "Google Sign-In Failed"
                                 Log.e("Screen1Login", "Google Sign In Failed", e)
                             }
                         }

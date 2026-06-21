@@ -63,6 +63,7 @@ import com.example.gemie.ui.theme.GemieTheme
 fun Screen2SignUp(
     onSignUpClick: (String, String) -> Unit,
     onBackClick: () -> Unit,
+    errorMessage: String? = null,
     modifier: Modifier = Modifier
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
@@ -346,6 +347,17 @@ fun Screen2SignUp(
                 }
                 
                 Spacer(modifier = Modifier.height(32.dp))
+                
+                if (errorMessage != null) {
+                    androidx.compose.material3.Text(
+                        text = errorMessage,
+                        color = androidx.compose.ui.graphics.Color.Red,
+                        fontSize = 14.sp,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
                 
                 GemieButton(
                     text = "Sign Up",
