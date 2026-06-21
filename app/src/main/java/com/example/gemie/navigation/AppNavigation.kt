@@ -62,6 +62,9 @@ fun AppNavigation(
                 onNavigateToSignUp = {
                     navController.navigate(SignUpRoute)
                 },
+                onForgotPasswordClick = { email, onResult ->
+                    authViewModel.resetPassword(email, onResult)
+                },
                 errorMessage = (authState as? AuthState.Error)?.message
             )
         }

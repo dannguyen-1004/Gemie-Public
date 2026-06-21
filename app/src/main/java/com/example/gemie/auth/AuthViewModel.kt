@@ -86,4 +86,22 @@ class AuthViewModel(
         authRepository.signOut()
         _authState.value = AuthState.Idle
     }
+
+    fun resetPassword(email: String, onResult: (Boolean, String) -> Unit) {
+        if (email.isBlank()) {
+            onResult(false, "Please enter your email first")
+            return
+        }
+        viewModelScope.launch {
+            val result = authRepository.resetPassword(email)
+            result.fold(
+                onSuccess = {
+                    onResult(true, "Password reset email sent")
+                },
+                onFailure = { e ->
+                    onResult(false, e.message ?: "Failed to send reset email")
+                }
+            )
+        }
+    }
 }
