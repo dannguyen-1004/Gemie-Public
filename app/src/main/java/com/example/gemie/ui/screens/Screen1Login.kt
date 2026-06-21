@@ -50,6 +50,9 @@ import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import android.util.Log
+import android.content.Intent
+import android.provider.Settings
+import androidx.credentials.exceptions.NoCredentialException
 
 @Composable
 fun Screen1Login(
@@ -209,6 +212,12 @@ fun Screen1Login(
                                     val googleIdTokenCredential = GoogleIdTokenCredential.createFrom(credential.data)
                                     onGoogleSignInClick(googleIdTokenCredential.idToken)
                                 }
+                            } catch (e: NoCredentialException) {
+                                googleErrorMessage = "No Google accounts found. Please add one."
+                                val intent = Intent(Settings.ACTION_ADD_ACCOUNT).apply {
+                                    putExtra(Settings.EXTRA_ACCOUNT_TYPES, arrayOf("com.google"))
+                                }
+                                context.startActivity(intent)
                             } catch (e: Exception) {
                                 googleErrorMessage = e.localizedMessage ?: "Google Sign-In Failed"
                                 Log.e("Screen1Login", "Google Sign In Failed", e)
