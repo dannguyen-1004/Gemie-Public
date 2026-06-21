@@ -34,6 +34,21 @@ class AuthViewModel(
         }
     }
 
+    fun signInWithGoogle(idToken: String) {
+        viewModelScope.launch {
+            _authState.value = AuthState.Loading
+            val result = authRepository.signInWithGoogle(idToken)
+            result.fold(
+                onSuccess = { user ->
+                    _authState.value = AuthState.Authenticated(user.email ?: "")
+                },
+                onFailure = { e ->
+                    _authState.value = AuthState.Error(e.message ?: "Google Sign-In failed")
+                }
+            )
+        }
+    }
+
     fun signIn(email: String, password: String) {
         viewModelScope.launch {
             _authState.value = AuthState.Loading

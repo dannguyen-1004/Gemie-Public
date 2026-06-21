@@ -41,15 +41,29 @@ import com.example.gemie.ui.components.GemieButton
 import com.example.gemie.ui.components.GemieTextField
 import com.example.gemie.ui.components.GemieCircularImage
 import com.example.gemie.ui.theme.GemieTheme
+import androidx.credentials.CredentialManager
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.CustomCredential
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import android.util.Log
 
 @Composable
 fun Screen1Login(
     onLoginClick: (String, String) -> Unit,
+    onGoogleSignInClick: (String) -> Unit,
     onNavigateToSignUp: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
+    
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val credentialManager = remember { CredentialManager.create(context) }
 
     Scaffold(modifier = modifier) { innerPadding ->
         Column(
@@ -164,7 +178,31 @@ fun Screen1Login(
 
                 GemieButton(
                     text = "Continue with Google",
-                    onClick = { }
+                    onClick = { 
+                        coroutineScope.launch {
+                            try {
+                                val googleIdOption = GetGoogleIdOption.Builder()
+                                    .setFilterByAuthorizedAccounts(false)
+                                    .setServerClientId(context.getString(R.string.default_web_client_id))
+                                    .setAutoSelectEnabled(true)
+                                    .build()
+
+                                val request = GetCredentialRequest.Builder()
+                                    .addCredentialOption(googleIdOption)
+                                    .build()
+
+                                val result = credentialManager.getCredential(context, request)
+                                val credential = result.credential
+                                
+                                if (credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+                                    val googleIdTokenCredential = GoogleIdTokenCredential.createFrom(credential.data)
+                                    onGoogleSignInClick(googleIdTokenCredential.idToken)
+                                }
+                            } catch (e: Exception) {
+                                Log.e("Screen1Login", "Google Sign In Failed", e)
+                            }
+                        }
+                    }
                 )
 
                 Spacer(modifier = Modifier.height(24.dp))
@@ -194,6 +232,6 @@ fun Screen1Login(
 @Composable
 fun Screen1LoginPreview() {
     GemieTheme {
-        Screen1Login(onLoginClick = { _, _ -> }, onNavigateToSignUp = {})
+        Screen1Login(onLoginClick = { _, _ -> }, onGoogleSignInClick = {}, onNavigateToSignUp = {})
     }
 }

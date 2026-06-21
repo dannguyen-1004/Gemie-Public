@@ -53,6 +53,9 @@ fun AppNavigation(
                 onLoginClick = { email, password ->
                     authViewModel.signIn(email, password)
                 },
+                onGoogleSignInClick = { idToken ->
+                    authViewModel.signInWithGoogle(idToken)
+                },
                 onNavigateToSignUp = {
                     navController.navigate(SignUpRoute)
                 }
