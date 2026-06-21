@@ -14,6 +14,9 @@ sealed class AuthState {
     data class Error(val message: String) : AuthState()
 }
 
+// who: ui screens
+// what: holds and manages auth state
+// when: observing user session status
 class AuthViewModel(
     private val authRepository: AuthRepository = FirebaseAuthRepository()
 ) : ViewModel() {

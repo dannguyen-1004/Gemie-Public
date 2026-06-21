@@ -41,6 +41,9 @@ fun AppNavigation(
         startDestination = LoginRoute
     ) {
         composable<LoginRoute> {
+            // who: system
+            // what: navigates to home screen automatically
+            // when: auth state changes to authenticated
             LaunchedEffect(authState) {
                 if (authState is AuthState.Authenticated) {
                     navController.navigate(HomeRoute) {

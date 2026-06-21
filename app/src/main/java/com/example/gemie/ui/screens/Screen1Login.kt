@@ -196,6 +196,9 @@ fun Screen1Login(
                     onClick = { 
                         coroutineScope.launch {
                             try {
+                                // who: user
+                                // what: triggers google sign in using credential manager
+                                // when: continue with google button is clicked
                                 val googleIdOption = GetGoogleIdOption.Builder()
                                     .setFilterByAuthorizedAccounts(false)
                                     .setServerClientId(webClientId)
@@ -214,6 +217,9 @@ fun Screen1Login(
                                     onGoogleSignInClick(googleIdTokenCredential.idToken)
                                 }
                             } catch (e: NoCredentialException) {
+                                // who: user
+                                // what: redirects to system add account screen
+                                // when: no google accounts exist on device
                                 googleErrorMessage = "No Google accounts found. Please add one."
                                 val intent = Intent(Settings.ACTION_ADD_ACCOUNT).apply {
                                     putExtra(Settings.EXTRA_ACCOUNT_TYPES, arrayOf("com.google"))

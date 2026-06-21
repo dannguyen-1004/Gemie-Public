@@ -25,6 +25,9 @@ fun Screen3Home(
             TopAppBar(
                 title = { Text("gemie") },
                 actions = {
+                    // who: user
+                    // what: logs out and returns to login screen
+                    // when: logout button is clicked
                     TextButton(onClick = onLogoutClick) {
                         Text("Logout")
                     }
