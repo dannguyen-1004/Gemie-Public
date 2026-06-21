@@ -50,4 +50,13 @@ class FirebaseAuthRepository(
     override fun getCurrentUser(): FirebaseUser? {
         return firebaseAuth.currentUser
     }
+
+    override suspend fun resetPassword(email: String): Result<Unit> {
+        return try {
+            firebaseAuth.sendPasswordResetEmail(email).await()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }

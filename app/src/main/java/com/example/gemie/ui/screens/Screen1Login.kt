@@ -59,12 +59,15 @@ fun Screen1Login(
     onLoginClick: (String, String) -> Unit,
     onGoogleSignInClick: (String) -> Unit,
     onNavigateToSignUp: () -> Unit,
+    onForgotPasswordClick: (String, (Boolean, String) -> Unit) -> Unit,
     errorMessage: String? = null,
     modifier: Modifier = Modifier
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var googleErrorMessage by remember { mutableStateOf<String?>(null) }
+    var resetMessage by remember { mutableStateOf<String?>(null) }
+    var isResetSuccess by remember { mutableStateOf(false) }
     
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
@@ -132,17 +135,23 @@ fun Screen1Login(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                    TextButton(
-                        onClick = { /* Handle Forgot Password */ },
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
-                    ) {
-                        Text(
-                            text = "Forgot Password?",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = Color.DarkGray
-                        )
-                    }
+                TextButton(
+                    onClick = {
+                        onForgotPasswordClick(email) { success, message ->
+                            isResetSuccess = success
+                            resetMessage = message
+                            errorMessage?.let { /* Clear outer error message not possible directly but we ignore it */ }
+                        }
+                    },
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
+                ) {
+                    Text(
+                        text = "Forgot Password?",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = Color.DarkGray
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(32.dp))
@@ -157,6 +166,10 @@ fun Screen1Login(
                 }
                 if (googleErrorMessage != null) {
                     Text(text = googleErrorMessage!!, color = Color.Red, fontSize = 14.sp, textAlign = TextAlign.Center)
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+                if (resetMessage != null) {
+                    Text(text = resetMessage!!, color = if (isResetSuccess) Color(0xFF4CAF50) else Color.Red, fontSize = 14.sp, textAlign = TextAlign.Center)
                     Spacer(modifier = Modifier.height(8.dp))
                 }
 
@@ -260,6 +273,6 @@ fun Screen1Login(
 @Composable
 fun Screen1LoginPreview() {
     GemieTheme {
-        Screen1Login(onLoginClick = { _, _ -> }, onGoogleSignInClick = {}, onNavigateToSignUp = {})
+        Screen1Login(onLoginClick = { _, _ -> }, onGoogleSignInClick = {}, onNavigateToSignUp = {}, onForgotPasswordClick = { _, _ -> })
     }
 }
