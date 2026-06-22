@@ -19,8 +19,25 @@ class GemViewModel(
     private val _message = MutableStateFlow("")
     val message: StateFlow<String> = _message.asStateFlow()
 
+<<<<<<< Updated upstream
     fun addGem(gem: Gem) {
         viewModelScope.launch {
+=======
+    fun addGem(
+        title: String,
+        description: String,
+        locationName: String,
+        promotion: String
+    ) {
+        viewModelScope.launch {
+            val gem = Gem(
+                title = title,
+                description = description,
+                locationName = locationName,
+                promotion = promotion
+            )
+
+>>>>>>> Stashed changes
             val result = gemRepository.addGem(gem)
 
             result.fold(
