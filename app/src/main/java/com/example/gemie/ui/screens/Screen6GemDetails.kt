@@ -98,11 +98,6 @@ fun Screen6GemDetails(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                GemieButton(
-                    text = "Verify Visit +1 pt",
-                    onClick = onVerifyVisitClick
-                )
-
                 Spacer(modifier = Modifier.height(24.dp))
             }
         }
