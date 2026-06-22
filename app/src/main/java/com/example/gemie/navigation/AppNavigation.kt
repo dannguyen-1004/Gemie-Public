@@ -103,6 +103,9 @@ fun AppNavigation(
             )
         }
 
+        // who: user
+        // what: navigates to the map screen from bottom bar
+        // when: map tab is clicked
         val navigateToMap = {
             navController.navigate(MapRoute) {
                 popUpTo(MapRoute) { saveState = true }
@@ -110,6 +113,10 @@ fun AppNavigation(
                 restoreState = true
             }
         }
+        
+        // who: user
+        // what: navigates to the leaderboard screen from bottom bar
+        // when: leaderboard tab is clicked
         val navigateToLeaderboard = {
             navController.navigate(LeaderboardRoute) {
                 popUpTo(MapRoute) { saveState = true }
@@ -117,6 +124,10 @@ fun AppNavigation(
                 restoreState = true
             }
         }
+        
+        // who: user
+        // what: navigates to the profile screen from bottom bar
+        // when: profile tab is clicked
         val navigateToProfile = {
             navController.navigate(ProfileRoute) {
                 popUpTo(MapRoute) { saveState = true }
@@ -126,6 +137,9 @@ fun AppNavigation(
         }
 
         composable<MapRoute> {
+            // who: system
+            // what: redirects to login screen
+            // when: user is not authenticated
             LaunchedEffect(authState) {
                 if (authState !is AuthState.Authenticated && authState !is AuthState.Loading) {
                     navController.navigate(LoginRoute) {
@@ -141,6 +155,9 @@ fun AppNavigation(
         }
 
         composable<LeaderboardRoute> {
+            // who: system
+            // what: redirects to login screen
+            // when: user is not authenticated
             LaunchedEffect(authState) {
                 if (authState !is AuthState.Authenticated && authState !is AuthState.Loading) {
                     navController.navigate(LoginRoute) {
@@ -156,6 +173,9 @@ fun AppNavigation(
         }
 
         composable<ProfileRoute> {
+            // who: system
+            // what: redirects to login screen
+            // when: user is not authenticated
             LaunchedEffect(authState) {
                 if (authState !is AuthState.Authenticated && authState !is AuthState.Loading) {
                     navController.navigate(LoginRoute) {
