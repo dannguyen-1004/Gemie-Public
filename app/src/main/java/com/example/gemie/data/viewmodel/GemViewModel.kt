@@ -18,26 +18,25 @@ class GemViewModel(
 
     private val _message = MutableStateFlow("")
     val message: StateFlow<String> = _message.asStateFlow()
+    private val _selectedGem = MutableStateFlow<Gem?>(null)
+    val selectedGem: StateFlow<Gem?> = _selectedGem.asStateFlow()
 
-<<<<<<< Updated upstream
+    fun loadGemById(gemId: String) {
+        viewModelScope.launch {
+            val result = gemRepository.getGemById(gemId)
+
+            result.fold(
+                onSuccess = { gem ->
+                    _selectedGem.value = gem
+                },
+                onFailure = { e ->
+                    _message.value = e.message ?: "Failed to load gem"
+                }
+            )
+        }
+    }
     fun addGem(gem: Gem) {
         viewModelScope.launch {
-=======
-    fun addGem(
-        title: String,
-        description: String,
-        locationName: String,
-        promotion: String
-    ) {
-        viewModelScope.launch {
-            val gem = Gem(
-                title = title,
-                description = description,
-                locationName = locationName,
-                promotion = promotion
-            )
-
->>>>>>> Stashed changes
             val result = gemRepository.addGem(gem)
 
             result.fold(
