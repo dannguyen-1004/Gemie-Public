@@ -3,6 +3,7 @@ package com.example.gemie.ui.components
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,6 +31,9 @@ fun GemieBottomBar(
     isMap: Boolean = false,
     isLeaderboard: Boolean = false,
     isProfile: Boolean = false,
+    onNavigateToMap: () -> Unit = {},
+    onNavigateToLeaderboard: () -> Unit = {},
+    onNavigateToProfile: () -> Unit = {},
 ) {
     Column {
         Box(
@@ -45,7 +49,9 @@ fun GemieBottomBar(
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
             Column(
-                modifier = Modifier.padding(5.dp),
+                modifier = Modifier
+                    .padding(5.dp)
+                    .clickable(onClick = onNavigateToMap),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
@@ -61,7 +67,9 @@ fun GemieBottomBar(
                 }
             }
             Column(
-                modifier = Modifier.padding(5.dp),
+                modifier = Modifier
+                    .padding(5.dp)
+                    .clickable(onClick = onNavigateToLeaderboard),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
@@ -77,7 +85,9 @@ fun GemieBottomBar(
                 }
             }
             Column(
-                modifier = Modifier.padding(5.dp),
+                modifier = Modifier
+                    .padding(5.dp)
+                    .clickable(onClick = onNavigateToProfile),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
