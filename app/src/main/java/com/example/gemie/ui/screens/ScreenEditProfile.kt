@@ -269,9 +269,7 @@ fun ScreenEditProfile(
                             GemieButton(
                                 text = "Back",
                                 onClick = { selectedTab = 0 },
-                                modifier = Modifier.weight(1f),
-                                backgroundColor = Color.LightGray,
-                                textColor = Color.Black
+                                modifier = Modifier.weight(1f)
                             )
                             GemieButton(
                                 text = "Next",
@@ -342,9 +340,7 @@ fun ScreenEditProfile(
                             GemieButton(
                                 text = "Back",
                                 onClick = { selectedTab = 1 },
-                                modifier = Modifier.weight(1f),
-                                backgroundColor = Color.LightGray,
-                                textColor = Color.Black
+                                modifier = Modifier.weight(1f)
                             )
                             GemieButton(
                                 text = "Save Changes",
