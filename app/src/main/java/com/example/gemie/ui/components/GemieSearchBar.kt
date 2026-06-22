@@ -27,9 +27,10 @@ fun GemieSearchBar(
 
         OutlinedTextField(
             value = gemName, // Bind the text box to our local state
-            onValueChange = { gemName = it },
+            // Fire on every keystroke so the caller can filter live as the user types
+            onValueChange = { gemName = it; onSearch(it) },
             modifier = modifier.fillMaxWidth(),
-            placeholder = { Text("Search gem...") },
+            placeholder = { Text("Filter gem...") },
             leadingIcon = {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_map_search),
