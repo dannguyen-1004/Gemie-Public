@@ -1,78 +1,56 @@
 package com.example.gemie.ui.screens
 
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.gemie.ui.components.GemieBadgeChip
-import com.example.gemie.ui.components.GemieBottomBar
-import com.example.gemie.ui.components.GemieButton
-import com.example.gemie.ui.components.GemieGemListItem
-import com.example.gemie.ui.components.GemieImagePlaceholder
-import com.example.gemie.ui.theme.GemieTheme
-import androidx.compose.material3.Icon
-import androidx.compose.ui.res.painterResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.gemie.R
+import com.example.gemie.data.model.Gem
+import com.example.gemie.data.viewmodel.GemViewModel
+import com.example.gemie.ui.components.*
+import com.example.gemie.ui.theme.GemieTheme
 
 @Composable
 fun Screen6GemDetails(
+    gemId: String,
     onBackClick: () -> Unit,
     onVerifyVisitClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    gemViewModel: GemViewModel = viewModel()
 ) {
-    val tags = listOf(
-        "Vibe",
-        "Budget",
-        "Parking",
-        "Hours",
-        "Category",
-        "Noise"
-    )
+    val gem by gemViewModel.selectedGem.collectAsState()
+    val message by gemViewModel.message.collectAsState()
+
+    LaunchedEffect(gemId) {
+        gemViewModel.loadGemById(gemId)
+    }
+
+    val tags = listOf("Vibe", "Budget", "Parking", "Hours", "Category", "Noise")
 
     Scaffold(
         modifier = modifier,
         topBar = {
-            Column(
-                modifier = Modifier.padding(horizontal = 24.dp)
-            ) {
+            Column(modifier = Modifier.padding(horizontal = 24.dp)) {
                 Spacer(modifier = Modifier.height(24.dp))
-
-                TopGemDetailsBar(
-                    onBackClick = onBackClick
-                )
+                TopGemDetailsBar(onBackClick = onBackClick)
             }
-
         },
         bottomBar = {
-            Column(
-                modifier = Modifier.padding(horizontal = 24.dp)
-            ) {
-                GemieBottomBar(
-                    isProfile = true
-                )
+            Column(modifier = Modifier.padding(horizontal = 24.dp)) {
+                GemieBottomBar(isProfile = true)
             }
-        },
+        }
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier
@@ -81,14 +59,13 @@ fun Screen6GemDetails(
                 .padding(24.dp)
         ) {
             item {
-
                 Spacer(modifier = Modifier.height(16.dp))
 
                 GemieImagePlaceholder(text = "GEM PHOTO")
 
                 Spacer(modifier = Modifier.height(20.dp))
 
-                GemTitleSection()
+                GemTitleSection(gem = gem, message = message)
 
                 Spacer(modifier = Modifier.height(16.dp))
 
@@ -96,7 +73,7 @@ fun Screen6GemDetails(
 
                 Spacer(modifier = Modifier.height(20.dp))
 
-                PromotionCard()
+                PromotionCard(gem = gem)
 
                 Spacer(modifier = Modifier.height(20.dp))
 
@@ -121,11 +98,6 @@ fun Screen6GemDetails(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                GemieButton(
-                    text = "Verify Visit +1 pt",
-                    onClick = onVerifyVisitClick
-                )
-
                 Spacer(modifier = Modifier.height(24.dp))
             }
         }
@@ -144,11 +116,7 @@ fun TopGemDetailsBar(
             onClick = onBackClick,
             modifier = Modifier
                 .size(40.dp)
-                .border(
-                    1.dp,
-                    Color.LightGray,
-                    RoundedCornerShape(50)
-                )
+                .border(1.dp, Color.LightGray, RoundedCornerShape(50))
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_arrow_back),
@@ -163,11 +131,7 @@ fun TopGemDetailsBar(
             onClick = { },
             modifier = Modifier
                 .size(40.dp)
-                .border(
-                    1.dp,
-                    Color.LightGray,
-                    RoundedCornerShape(50)
-                )
+                .border(1.dp, Color.LightGray, RoundedCornerShape(50))
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.ic_save_heart),
@@ -179,10 +143,13 @@ fun TopGemDetailsBar(
 }
 
 @Composable
-fun GemTitleSection() {
+fun GemTitleSection(
+    gem: Gem?,
+    message: String
+) {
     Column {
         Text(
-            text = "Hidden Cafe",
+            text = gem?.title ?: "Loading...",
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
             color = Color.Black
@@ -191,7 +158,7 @@ fun GemTitleSection() {
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "A quiet local spot with good drinks, study tables, and student discounts.",
+            text = gem?.description ?: message,
             fontSize = 14.sp,
             color = Color.Gray
         )
@@ -200,20 +167,14 @@ fun GemTitleSection() {
 
 @Composable
 fun GemTagSection(tags: List<String>) {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             tags.take(4).forEach { tag ->
                 GemieBadgeChip(text = tag)
             }
         }
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             tags.drop(4).forEach { tag ->
                 GemieBadgeChip(text = tag)
             }
@@ -222,19 +183,15 @@ fun GemTagSection(tags: List<String>) {
 }
 
 @Composable
-fun PromotionCard() {
+fun PromotionCard(gem: Gem?) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .border(1.dp, Color.LightGray, RoundedCornerShape(12.dp)),
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = Color.Transparent
-        )
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent)
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = "Current Promotion",
                 fontSize = 15.sp,
@@ -245,7 +202,7 @@ fun PromotionCard() {
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Show student ID for 10% off drinks.",
+                text = gem?.promotion ?: "No promotion yet",
                 fontSize = 14.sp,
                 color = Color.Gray
             )
@@ -258,6 +215,7 @@ fun PromotionCard() {
 fun Screen6GemDetailsPreview() {
     GemieTheme {
         Screen6GemDetails(
+            gemId = "preview",
             onBackClick = {},
             onVerifyVisitClick = {}
         )
