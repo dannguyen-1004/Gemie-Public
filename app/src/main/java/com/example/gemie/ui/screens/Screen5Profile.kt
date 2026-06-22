@@ -45,6 +45,9 @@ data class ProfileGem(
 @Composable
 fun Screen5Profile(
     onEditProfileClick: () -> Unit,
+    onLogoutClick: () -> Unit,
+    onNavigateToMap: () -> Unit = {},
+    onNavigateToLeaderboard: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val stats = listOf(
@@ -79,8 +82,17 @@ fun Screen5Profile(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
+                GemieButton(
+                    text = "Logout",
+                    onClick = onLogoutClick
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
                 GemieBottomBar(
-                    isProfile = true
+                    isProfile = true,
+                    onNavigateToMap = onNavigateToMap,
+                    onNavigateToLeaderboard = onNavigateToLeaderboard
                 )
             }
         },
@@ -251,6 +263,9 @@ fun ProfileStatisticCard() {
 @Composable
 fun Screen5ProfilePreview() {
     GemieTheme {
-        Screen5Profile(onEditProfileClick = {})
+        Screen5Profile(
+            onEditProfileClick = {},
+            onLogoutClick = {}
+        )
     }
 }

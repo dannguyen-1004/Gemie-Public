@@ -39,6 +39,8 @@ import com.example.gemie.ui.theme.GemieTheme
 
 @Composable
 fun Screen4Map(
+    onNavigateToLeaderboard: () -> Unit = {},
+    onNavigateToProfile: () -> Unit = {},
     vm: com.example.gemie.ui.savedgems.SavedGemsViewModel = viewModel()
 ) {
     val gems by vm.gems.collectAsState()
@@ -46,7 +48,9 @@ fun Screen4Map(
     MapContent(
         gems = gems,
         onCreateGem = { name -> vm.createGem(name) },
-        onAddReview = { gemId, review -> vm.addReview(gemId, review) }
+        onAddReview = { gemId, review -> vm.addReview(gemId, review) },
+        onNavigateToLeaderboard = onNavigateToLeaderboard,
+        onNavigateToProfile = onNavigateToProfile
     )
 }
 
@@ -60,7 +64,9 @@ fun Screen4Map(
 fun MapContent(
     gems: List<SavedGem>,
     onCreateGem: (String) -> Unit,
-    onAddReview: (String, String) -> Unit
+    onAddReview: (String, String) -> Unit,
+    onNavigateToLeaderboard: () -> Unit = {},
+    onNavigateToProfile: () -> Unit = {}
 ) {
     // who: user; what: controls the "Add Gem" dialog; when: FAB tapped
     var showAddGemDialog by remember { mutableStateOf(false) }
@@ -77,7 +83,11 @@ fun MapContent(
 
     Scaffold(
         topBar = { GemieSearchBar(onSearch = { searchQuery = it }) },
-        bottomBar = { GemieBottomBar(isMap = true) },
+        bottomBar = { GemieBottomBar(
+            isMap = true,
+            onNavigateToLeaderboard = onNavigateToLeaderboard,
+            onNavigateToProfile = onNavigateToProfile
+        ) },
         floatingActionButton = {
             FloatingActionButton(onClick = { showAddGemDialog = true }) {
                 Icon(
