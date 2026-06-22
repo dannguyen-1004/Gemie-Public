@@ -61,7 +61,7 @@ import com.example.gemie.ui.theme.GemieTheme
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun Screen2SignUp(
-    onSignUpClick: (String, String) -> Unit,
+    onSignUpClick: (String, String, String, String, String, List<String>) -> Unit,
     onBackClick: () -> Unit,
     errorMessage: String? = null,
     modifier: Modifier = Modifier
@@ -361,7 +361,7 @@ fun Screen2SignUp(
                 
                 GemieButton(
                     text = "Sign Up",
-                    onClick = { onSignUpClick(email, password) }
+                    onClick = { onSignUpClick(email, password, fullName, username, selectedUniversity, selectedInterests.toList()) }
                 )
             }
         }
@@ -372,6 +372,6 @@ fun Screen2SignUp(
 @Composable
 fun Screen2SignUpPreview() {
     GemieTheme {
-        Screen2SignUp(onSignUpClick = { _, _ -> }, onBackClick = {})
+        Screen2SignUp(onSignUpClick = { _, _, _, _, _, _ -> }, onBackClick = {})
     }
 }

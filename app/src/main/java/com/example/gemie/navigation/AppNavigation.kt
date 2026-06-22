@@ -79,8 +79,8 @@ fun AppNavigation(
             }
 
             Screen2SignUp(
-                onSignUpClick = { email, password ->
-                    authViewModel.signUp(email, password)
+                onSignUpClick = { email, password, fullName, username, university, interests ->
+                    authViewModel.signUp(email, password, fullName, username, university, interests)
                 },
                 onBackClick = {
                     navController.popBackStack()
