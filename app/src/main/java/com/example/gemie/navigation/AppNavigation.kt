@@ -17,10 +17,12 @@ import com.example.gemie.ui.screens.Screen4Map
 import com.example.gemie.ui.screens.Screen5Leaderboard
 import com.example.gemie.ui.screens.Screen5Profile
 import com.example.gemie.ui.screens.Screen6GemDetails
+import com.example.gemie.ui.screens.Screen7CreateGem
 import com.example.gemie.ui.screens.ScreenEditProfile
 import com.example.gemie.ui.viewmodels.ProfileState
 import com.example.gemie.ui.viewmodels.ProfileViewModel
 import kotlinx.serialization.Serializable
+
 
 @Serializable
 object LoginRoute
@@ -42,6 +44,9 @@ object EditProfileRoute
 
 @Serializable
 data class GemDetailsRoute(val gemId: String)
+
+@Serializable
+object CreateGemRoute
 
 @Composable
 fun AppNavigation(
@@ -137,6 +142,9 @@ fun AppNavigation(
                 onGemClick = { gemId ->
                     navController.navigate(GemDetailsRoute(gemId))
                 },
+                onCreateGemClick = {
+                    navController.navigate(CreateGemRoute)
+                },
                 onNavigateToLeaderboard = navigateToLeaderboard,
                 onNavigateToProfile = navigateToProfile
             )
@@ -217,6 +225,13 @@ fun AppNavigation(
 
             Screen6GemDetails(
                 gemId = route.gemId,
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+        composable<CreateGemRoute> {
+            Screen7CreateGem(
                 onBackClick = {
                     navController.popBackStack()
                 }

@@ -39,6 +39,7 @@ import com.example.gemie.ui.theme.GemieTheme
 @Composable
 fun Screen4Map(
     onGemClick: (String) -> Unit,
+    onCreateGemClick: () -> Unit,
     onNavigateToLeaderboard: () -> Unit = {},
     onNavigateToProfile: () -> Unit = {},
     vm: com.example.gemie.ui.savedgems.SavedGemsViewModel = viewModel()
@@ -48,7 +49,7 @@ fun Screen4Map(
     MapContent(
         gems = gems,
         onGemClick = onGemClick,
-        onCreateGem = { name -> vm.createGem(name) },
+        onCreateGemClick = onCreateGemClick,
         onAddReview = { gemId, review -> vm.addReview(gemId, review) },
         onNavigateToLeaderboard = onNavigateToLeaderboard,
         onNavigateToProfile = onNavigateToProfile
@@ -57,19 +58,18 @@ fun Screen4Map(
 
 /**
  * who: map screen
- * what: lists all gems, lets the user add a review to a gem, and add a new gem via the FAB
+ * what: lists all gems, lets the user add a review to a gem, and opens create gem via the FAB
  * when: rendering the Map tab
  */
 @Composable
 fun MapContent(
     gems: List<SavedGem>,
     onGemClick: (String) -> Unit,
-    onCreateGem: (String) -> Unit,
+    onCreateGemClick: () -> Unit,
     onAddReview: (String, String) -> Unit,
     onNavigateToLeaderboard: () -> Unit = {},
     onNavigateToProfile: () -> Unit = {}
 ) {
-    var showAddGemDialog by remember { mutableStateOf(false) }
     var reviewTargetGemId by remember { mutableStateOf<String?>(null) }
     var searchQuery by remember { mutableStateOf("") }
 
@@ -93,10 +93,10 @@ fun MapContent(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { showAddGemDialog = true }) {
+            FloatingActionButton(onClick = onCreateGemClick) {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_add),
-                    contentDescription = "Add Gem"
+                    contentDescription = "Create Gem"
                 )
             }
         }
@@ -126,38 +126,6 @@ fun MapContent(
                 }
             }
         }
-    }
-
-    if (showAddGemDialog) {
-        var gemName by remember { mutableStateOf("") }
-
-        AlertDialog(
-            onDismissRequest = { showAddGemDialog = false },
-            title = { Text("Add Gem") },
-            text = {
-                GemieTextField(
-                    value = gemName,
-                    onValueChange = { gemName = it },
-                    placeholder = "Gem name"
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        onCreateGem(gemName)
-                        showAddGemDialog = false
-                    },
-                    enabled = gemName.isNotBlank()
-                ) {
-                    Text("Add")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showAddGemDialog = false }) {
-                    Text("Cancel")
-                }
-            }
-        )
     }
 
     val targetGemId = reviewTargetGemId
@@ -205,7 +173,7 @@ fun Screen4MapPreview() {
                 SavedGem(id = "2", destinationName = "Rooftop Garden", pointCount = 5)
             ),
             onGemClick = {},
-            onCreateGem = {},
+            onCreateGemClick = {},
             onAddReview = { _, _ -> }
         )
     }
