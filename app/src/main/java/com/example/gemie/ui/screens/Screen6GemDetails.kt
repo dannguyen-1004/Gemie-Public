@@ -25,7 +25,6 @@ import com.example.gemie.ui.theme.GemieTheme
 fun Screen6GemDetails(
     gemId: String,
     onBackClick: () -> Unit,
-    onVerifyVisitClick: () -> Unit,
     modifier: Modifier = Modifier,
     gemViewModel: GemViewModel = viewModel()
 ) {
@@ -217,7 +216,6 @@ fun Screen6GemDetailsPreview() {
         Screen6GemDetails(
             gemId = "preview",
             onBackClick = {},
-            onVerifyVisitClick = {}
         )
     }
 }

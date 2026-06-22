@@ -1,5 +1,6 @@
 package com.example.gemie.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -39,12 +40,14 @@ import com.example.gemie.ui.theme.GemieTheme
 
 @Composable
 fun Screen4Map(
+    onGemClick: (String) -> Unit,
     vm: com.example.gemie.ui.savedgems.SavedGemsViewModel = viewModel()
 ) {
     val gems by vm.gems.collectAsState()
 
     MapContent(
         gems = gems,
+        onGemClick = onGemClick,
         onCreateGem = { name -> vm.createGem(name) },
         onAddReview = { gemId, review -> vm.addReview(gemId, review) }
     )
@@ -59,6 +62,7 @@ fun Screen4Map(
 @Composable
 fun MapContent(
     gems: List<SavedGem>,
+    onGemClick: (String) -> Unit,
     onCreateGem: (String) -> Unit,
     onAddReview: (String, String) -> Unit
 ) {
@@ -100,7 +104,10 @@ fun MapContent(
                 items(filteredGems, key = { it.id }) { gem ->
                     GemieGemListItem(
                         title = gem.destinationName,
-                        description = "${gem.pointCount} pts • ${gem.reviews.size} reviews"
+                        description = "${gem.pointCount} pts • ${gem.reviews.size} reviews",
+                        modifier = Modifier.clickable {
+                            onGemClick(gem.id)
+                        }
                     )
                     // who: user; what: opens the add-review dialog for this gem; when: tapped
                     TextButton(onClick = { reviewTargetGemId = gem.id }) {
@@ -185,6 +192,7 @@ fun Screen4MapPreview() {
                 SavedGem(id = "1", destinationName = "Hidden Cafe", pointCount = 12),
                 SavedGem(id = "2", destinationName = "Rooftop Garden", pointCount = 5)
             ),
+            onGemClick = {},
             onCreateGem = {},
             onAddReview = { _, _ -> }
         )

@@ -1,24 +1,21 @@
 package com.example.gemie.navigation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.gemie.ui.screens.Screen1Login
 import com.example.gemie.ui.screens.Screen2SignUp
-import com.example.gemie.ui.screens.Screen3Home
 import kotlinx.serialization.Serializable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
+import androidx.navigation.toRoute
 import com.example.gemie.auth.AuthViewModel
 import com.example.gemie.auth.AuthState
+import com.example.gemie.ui.screens.Screen4Map
+import com.example.gemie.ui.screens.Screen6GemDetails
 import com.example.gemie.ui.screens.ScreenEditProfile
 import com.example.gemie.ui.viewmodels.ProfileState
 import com.example.gemie.ui.viewmodels.ProfileViewModel
@@ -30,10 +27,12 @@ object LoginRoute
 object SignUpRoute
 
 @Serializable
-object HomeRoute
-
+object MapRoute
 @Serializable
 object EditProfileRoute
+
+@Serializable
+data class GemDetailsRoute(val gemId: String)
 
 @Composable
 fun AppNavigation(
@@ -52,7 +51,7 @@ fun AppNavigation(
             // when: auth state changes to authenticated
             LaunchedEffect(authState) {
                 if (authState is AuthState.Authenticated) {
-                    navController.navigate(HomeRoute) {
+                    navController.navigate(MapRoute) {
                         popUpTo(LoginRoute) { inclusive = true }
                     }
                 }
@@ -78,7 +77,7 @@ fun AppNavigation(
         composable<SignUpRoute> {
             LaunchedEffect(authState) {
                 if (authState is AuthState.Authenticated) {
-                    navController.navigate(HomeRoute) {
+                    navController.navigate(MapRoute) {
                         popUpTo(SignUpRoute) { inclusive = true }
                     }
                 }
@@ -95,18 +94,18 @@ fun AppNavigation(
             )
         }
 
-        composable<HomeRoute> {
+        composable<MapRoute> {
             LaunchedEffect(authState) {
                 if (authState !is AuthState.Authenticated && authState !is AuthState.Loading) {
                     navController.navigate(LoginRoute) {
-                        popUpTo(HomeRoute) { inclusive = true }
+                        popUpTo(MapRoute) { inclusive = true }
                     }
                 }
             }
 
-            Screen3Home(
-                onLogoutClick = {
-                    authViewModel.signOut()
+            Screen4Map(
+                onGemClick = { gemId ->
+                    navController.navigate(GemDetailsRoute(gemId))
                 }
             )
         }
@@ -137,5 +136,16 @@ fun AppNavigation(
                 errorMessage = (profileState as? ProfileState.Error)?.message
             )
         }
+        composable<GemDetailsRoute> { backStackEntry ->
+            val route = backStackEntry.toRoute<GemDetailsRoute>()
+
+            Screen6GemDetails(
+                gemId = route.gemId,
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
     }
+
 }
