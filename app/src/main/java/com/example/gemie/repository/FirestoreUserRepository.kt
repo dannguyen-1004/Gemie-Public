@@ -16,4 +16,27 @@ class FirestoreUserRepository(
             Result.failure(e)
         }
     }
+
+    override suspend fun getUser(uid: String): Result<User?> {
+        return try {
+            val document = firestore.collection("users").document(uid).get().await()
+            if (document.exists()) {
+                val user = document.toObject(User::class.java)
+                Result.success(user)
+            } else {
+                Result.success(null)
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun updateUser(user: User): Result<Unit> {
+        return try {
+            firestore.collection("users").document(user.uid).set(user).await()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }
