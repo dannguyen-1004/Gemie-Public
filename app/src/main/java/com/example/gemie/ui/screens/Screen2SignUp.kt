@@ -61,7 +61,7 @@ import com.example.gemie.ui.theme.GemieTheme
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun Screen2SignUp(
-    onSignUpClick: (String, String) -> Unit,
+    onSignUpClick: (String, String, String, String, String, List<String>) -> Unit,
     onBackClick: () -> Unit,
     errorMessage: String? = null,
     modifier: Modifier = Modifier
@@ -175,117 +175,140 @@ fun Screen2SignUp(
             Spacer(modifier = Modifier.height(24.dp))
 
             Column(modifier = Modifier.fillMaxWidth()) {
-                Text(
-                    text = "Full Name",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.DarkGray
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                GemieTextField(
-                    value = fullName,
-                    onValueChange = { fullName = it },
-                    placeholder = "Full name"
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Text(
-                    text = "Username",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.DarkGray
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                GemieTextField(
-                    value = username,
-                    onValueChange = { username = it },
-                    placeholder = "username",
-                    leadingIcon = {
-                        Text(
-                            text = "@",
-                            color = Color.Gray,
-                            modifier = Modifier.padding(horizontal = 8.dp)
-                        )
-                    }
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Text(
-                    text = "Email Address",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.DarkGray
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                GemieTextField(
-                    value = email,
-                    onValueChange = { email = it },
-                    placeholder = "Email address"
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Text(
-                    text = "Select University",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.DarkGray
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                ExposedDropdownMenuBox(
-                    expanded = dropdownExpanded,
-                    onExpandedChange = { dropdownExpanded = !dropdownExpanded }
-                ) {
+                if (selectedTab == 0) {
+                    Text(
+                        text = "Full Name",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.DarkGray
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
                     GemieTextField(
-                        value = selectedUniversity,
-                        onValueChange = {},
-                        placeholder = "Select university...",
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = dropdownExpanded) },
-                        singleLine = true,
-                        modifier = Modifier.menuAnchor(
-                            type = ExposedDropdownMenuAnchorType.PrimaryNotEditable,
-                            enabled = true
-                        )
+                        value = fullName,
+                        onValueChange = { fullName = it },
+                        placeholder = "Full name"
                     )
 
-                    ExposedDropdownMenu(
-                        expanded = dropdownExpanded,
-                        onDismissRequest = { dropdownExpanded = false }
-                    ) {
-                        universities.forEach { uni ->
-                            DropdownMenuItem(
-                                text = { Text(uni) },
-                                onClick = {
-                                    selectedUniversity = uni
-                                    dropdownExpanded = false
-                                }
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Text(
+                        text = "Username",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.DarkGray
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    GemieTextField(
+                        value = username,
+                        onValueChange = { username = it },
+                        placeholder = "username",
+                        leadingIcon = {
+                            Text(
+                                text = "@",
+                                color = Color.Gray,
+                                modifier = Modifier.padding(horizontal = 8.dp)
                             )
                         }
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Text(
+                        text = "Email Address",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.DarkGray
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    GemieTextField(
+                        value = email,
+                        onValueChange = { email = it },
+                        placeholder = "Email address"
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+                    
+                    Text(
+                        text = "Password",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.DarkGray
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    GemieTextField(
+                        value = password,
+                        onValueChange = { password = it },
+                        placeholder = "Password",
+                        visualTransformation = PasswordVisualTransformation()
+                    )
+                    
+                    Spacer(modifier = Modifier.height(32.dp))
+                    
+                    GemieButton(
+                        text = "Next",
+                        onClick = { selectedTab = 1 }
+                    )
+                }
+
+                if (selectedTab == 1) {
+                    Text(
+                        text = "Select University",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.DarkGray
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    ExposedDropdownMenuBox(
+                        expanded = dropdownExpanded,
+                        onExpandedChange = { dropdownExpanded = !dropdownExpanded }
+                    ) {
+                        GemieTextField(
+                            value = selectedUniversity,
+                            onValueChange = {},
+                            placeholder = "Select university...",
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = dropdownExpanded) },
+                            singleLine = true,
+                            modifier = Modifier.menuAnchor(
+                                type = ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                enabled = true
+                            )
+                        )
+
+                        ExposedDropdownMenu(
+                            expanded = dropdownExpanded,
+                            onDismissRequest = { dropdownExpanded = false }
+                        ) {
+                            universities.forEach { uni ->
+                                DropdownMenuItem(
+                                    text = { Text(uni) },
+                                    onClick = {
+                                        selectedUniversity = uni
+                                        dropdownExpanded = false
+                                    }
+                                )
+                            }
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(32.dp))
+                    
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        GemieButton(
+                            text = "Back",
+                            onClick = { selectedTab = 0 },
+                            modifier = Modifier.weight(1f)
+                        )
+                        GemieButton(
+                            text = "Next",
+                            onClick = { selectedTab = 2 },
+                            modifier = Modifier.weight(1f)
+                        )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Text(
-                    text = "Password",
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.DarkGray
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                GemieTextField(
-                    value = password,
-                    onValueChange = { password = it },
-                    placeholder = "Password",
-                    visualTransformation = PasswordVisualTransformation()
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                Text(
-                    text = "Choose your interests",
+                if (selectedTab == 2) {
+                    Text(
+                        text = "Choose your interests",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = Color.DarkGray
@@ -348,21 +371,30 @@ fun Screen2SignUp(
                 
                 Spacer(modifier = Modifier.height(32.dp))
                 
-                if (errorMessage != null) {
-                    androidx.compose.material3.Text(
-                        text = errorMessage,
-                        color = androidx.compose.ui.graphics.Color.Red,
-                        fontSize = 14.sp,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    if (errorMessage != null) {
+                        androidx.compose.material3.Text(
+                            text = errorMessage,
+                            color = androidx.compose.ui.graphics.Color.Red,
+                            fontSize = 14.sp,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                    }
+                    
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                        GemieButton(
+                            text = "Back",
+                            onClick = { selectedTab = 1 },
+                            modifier = Modifier.weight(1f)
+                        )
+                        GemieButton(
+                            text = "Sign Up",
+                            onClick = { onSignUpClick(email, password, fullName, username, selectedUniversity, selectedInterests.toList()) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
-                
-                GemieButton(
-                    text = "Sign Up",
-                    onClick = { onSignUpClick(email, password) }
-                )
             }
         }
     }
@@ -372,6 +404,6 @@ fun Screen2SignUp(
 @Composable
 fun Screen2SignUpPreview() {
     GemieTheme {
-        Screen2SignUp(onSignUpClick = { _, _ -> }, onBackClick = {})
+        Screen2SignUp(onSignUpClick = { _, _, _, _, _, _ -> }, onBackClick = {})
     }
 }

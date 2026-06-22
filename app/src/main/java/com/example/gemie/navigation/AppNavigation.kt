@@ -19,6 +19,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import com.example.gemie.auth.AuthViewModel
 import com.example.gemie.auth.AuthState
+import com.example.gemie.ui.screens.ScreenEditProfile
+import com.example.gemie.ui.viewmodels.ProfileState
+import com.example.gemie.ui.viewmodels.ProfileViewModel
 
 @Serializable
 object LoginRoute
@@ -28,6 +31,9 @@ object SignUpRoute
 
 @Serializable
 object HomeRoute
+
+@Serializable
+object EditProfileRoute
 
 @Composable
 fun AppNavigation(
@@ -79,8 +85,8 @@ fun AppNavigation(
             }
 
             Screen2SignUp(
-                onSignUpClick = { email, password ->
-                    authViewModel.signUp(email, password)
+                onSignUpClick = { email, password, fullName, username, university, interests ->
+                    authViewModel.signUp(email, password, fullName, username, university, interests)
                 },
                 onBackClick = {
                     navController.popBackStack()
@@ -102,6 +108,33 @@ fun AppNavigation(
                 onLogoutClick = {
                     authViewModel.signOut()
                 }
+            )
+        }
+
+        composable<EditProfileRoute> {
+            val profileViewModel: ProfileViewModel = viewModel()
+            val profileState by profileViewModel.profileState.collectAsState()
+            
+            ScreenEditProfile(
+                profileState = profileState,
+                onSaveClick = { fullName, username, university, interests ->
+                    if (profileState is ProfileState.Success) {
+                        val currentUser = (profileState as ProfileState.Success).user
+                        val updatedUser = currentUser.copy(
+                            fullName = fullName,
+                            username = username,
+                            university = university,
+                            interests = interests
+                        )
+                        profileViewModel.updateProfile(updatedUser) { success, _ ->
+                            if (success) {
+                                navController.popBackStack()
+                            }
+                        }
+                    }
+                },
+                onBackClick = { navController.popBackStack() },
+                errorMessage = (profileState as? ProfileState.Error)?.message
             )
         }
     }

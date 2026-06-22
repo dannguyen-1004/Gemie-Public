@@ -1,6 +1,9 @@
 package com.example.gemie.auth
 
 import androidx.lifecycle.ViewModel
+import com.example.gemie.models.User
+import com.example.gemie.repository.FirestoreUserRepository
+import com.example.gemie.repository.UserRepository
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,7 +21,8 @@ sealed class AuthState {
 // what: holds and manages auth state
 // when: observing user session status
 class AuthViewModel(
-    private val authRepository: AuthRepository = FirebaseAuthRepository()
+    private val authRepository: AuthRepository = FirebaseAuthRepository(),
+    private val userRepository: UserRepository = FirestoreUserRepository()
 ) : ViewModel() {
 
     private val _authState = MutableStateFlow<AuthState>(AuthState.Idle)
@@ -67,13 +71,40 @@ class AuthViewModel(
         }
     }
 
-    fun signUp(email: String, password: String) {
+    fun signUp(
+        email: String,
+        password: String,
+        fullName: String,
+        username: String,
+        university: String,
+        interests: List<String>
+    ) {
         viewModelScope.launch {
             _authState.value = AuthState.Loading
             val result = authRepository.signUp(email, password)
             result.fold(
                 onSuccess = { user ->
-                    _authState.value = AuthState.Authenticated(user.email ?: "")
+                    val newUser = User(
+                        uid = user.uid,
+                        email = email,
+                        fullName = fullName,
+                        username = username,
+                        university = university,
+                        interests = interests,
+                        points = 0,
+                        badges = emptyList()
+                    )
+                    viewModelScope.launch {
+                        val dbResult = userRepository.createUser(newUser)
+                        dbResult.fold(
+                            onSuccess = {
+                                _authState.value = AuthState.Authenticated(user.email ?: "")
+                            },
+                            onFailure = { e ->
+                                _authState.value = AuthState.Error(e.message ?: "Failed to save user profile")
+                            }
+                        )
+                    }
                 },
                 onFailure = { e ->
                     _authState.value = AuthState.Error(e.message ?: "Sign up failed")
