@@ -11,7 +11,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.gemie.ui.screens.Screen1Login
 import com.example.gemie.ui.screens.Screen2SignUp
-import com.example.gemie.ui.screens.Screen3Home
+import com.example.gemie.ui.screens.Screen4Map
+import com.example.gemie.ui.screens.Screen5Leaderboard
+import com.example.gemie.ui.screens.Screen5Profile
 import kotlinx.serialization.Serializable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.collectAsState
@@ -30,7 +32,13 @@ object LoginRoute
 object SignUpRoute
 
 @Serializable
-object HomeRoute
+object MapRoute
+
+@Serializable
+object LeaderboardRoute
+
+@Serializable
+object ProfileRoute
 
 @Serializable
 object EditProfileRoute
@@ -52,7 +60,7 @@ fun AppNavigation(
             // when: auth state changes to authenticated
             LaunchedEffect(authState) {
                 if (authState is AuthState.Authenticated) {
-                    navController.navigate(HomeRoute) {
+                    navController.navigate(MapRoute) {
                         popUpTo(LoginRoute) { inclusive = true }
                     }
                 }
@@ -78,7 +86,7 @@ fun AppNavigation(
         composable<SignUpRoute> {
             LaunchedEffect(authState) {
                 if (authState is AuthState.Authenticated) {
-                    navController.navigate(HomeRoute) {
+                    navController.navigate(MapRoute) {
                         popUpTo(SignUpRoute) { inclusive = true }
                     }
                 }
@@ -95,19 +103,72 @@ fun AppNavigation(
             )
         }
 
-        composable<HomeRoute> {
+        val navigateToMap = {
+            navController.navigate(MapRoute) {
+                popUpTo(MapRoute) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+        }
+        val navigateToLeaderboard = {
+            navController.navigate(LeaderboardRoute) {
+                popUpTo(MapRoute) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+        }
+        val navigateToProfile = {
+            navController.navigate(ProfileRoute) {
+                popUpTo(MapRoute) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+        }
+
+        composable<MapRoute> {
             LaunchedEffect(authState) {
                 if (authState !is AuthState.Authenticated && authState !is AuthState.Loading) {
                     navController.navigate(LoginRoute) {
-                        popUpTo(HomeRoute) { inclusive = true }
+                        popUpTo(0) { inclusive = true }
                     }
                 }
             }
 
-            Screen3Home(
-                onLogoutClick = {
-                    authViewModel.signOut()
+            Screen4Map(
+                onNavigateToLeaderboard = navigateToLeaderboard,
+                onNavigateToProfile = navigateToProfile
+            )
+        }
+
+        composable<LeaderboardRoute> {
+            LaunchedEffect(authState) {
+                if (authState !is AuthState.Authenticated && authState !is AuthState.Loading) {
+                    navController.navigate(LoginRoute) {
+                        popUpTo(0) { inclusive = true }
+                    }
                 }
+            }
+
+            Screen5Leaderboard(
+                onNavigateToMap = navigateToMap,
+                onNavigateToProfile = navigateToProfile
+            )
+        }
+
+        composable<ProfileRoute> {
+            LaunchedEffect(authState) {
+                if (authState !is AuthState.Authenticated && authState !is AuthState.Loading) {
+                    navController.navigate(LoginRoute) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
+            }
+
+            Screen5Profile(
+                onEditProfileClick = { navController.navigate(EditProfileRoute) },
+                onLogoutClick = { authViewModel.signOut() },
+                onNavigateToMap = navigateToMap,
+                onNavigateToLeaderboard = navigateToLeaderboard
             )
         }
 
