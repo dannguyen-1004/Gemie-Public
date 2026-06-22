@@ -21,6 +21,11 @@ import com.example.gemie.data.viewmodel.GemViewModel
 import com.example.gemie.ui.components.*
 import com.example.gemie.ui.theme.GemieTheme
 
+/**
+ * who: authenticated users
+ * what: displays detailed information about a selected gem and allows visit verification
+ * when: user selects a gem from the map screen
+ */
 @Composable
 fun Screen6GemDetails(
     gemId: String,

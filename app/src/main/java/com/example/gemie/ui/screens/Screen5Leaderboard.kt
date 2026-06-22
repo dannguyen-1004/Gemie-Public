@@ -59,6 +59,11 @@ private val leaderboardEntries = listOf(
     ),
 )
 
+/**
+ * who: authenticated users
+ * what: displays rankings and points earned by users
+ * when: user navigates to the Leaderboard tab
+ */
 @Composable
 fun Screen5Leaderboard(
     onNavigateToMap: () -> Unit = {},

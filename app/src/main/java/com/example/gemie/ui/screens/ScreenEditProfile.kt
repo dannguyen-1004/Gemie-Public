@@ -50,6 +50,11 @@ import com.example.gemie.ui.components.GemieButton
 import com.example.gemie.ui.theme.GemieTheme
 import com.example.gemie.ui.viewmodels.ProfileState
 
+/**
+ * who: authenticated users
+ * what: allows users to update their profile information and interests
+ * when: user taps Edit Profile from the profile screen
+ */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ScreenEditProfile(

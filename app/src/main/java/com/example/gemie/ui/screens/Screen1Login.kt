@@ -54,6 +54,11 @@ import android.content.Intent
 import android.provider.Settings
 import androidx.credentials.exceptions.NoCredentialException
 
+/**
+ * who: users who already have an account
+ * what: allows users to sign in or reset their password
+ * when: user opens the app and is not authenticated
+ */
 @Composable
 fun Screen1Login(
     onLoginClick: (String, String) -> Unit,

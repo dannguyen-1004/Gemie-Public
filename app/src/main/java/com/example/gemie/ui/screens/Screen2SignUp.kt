@@ -58,6 +58,11 @@ import com.example.gemie.ui.components.GemieCircularImage
 import com.example.gemie.ui.components.GemieButton
 import com.example.gemie.ui.theme.GemieTheme
 
+/**
+ * who: new users
+ * what: collects account and profile information to create a new account
+ * when: user selects Sign Up from the login screen
+ */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun Screen2SignUp(

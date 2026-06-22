@@ -45,6 +45,11 @@ data class ProfileGem(
     val description: String
 )
 
+/**
+ * who: authenticated users
+ * what: displays the user's profile information and account details
+ * when: user navigates to the Profile tab
+ */
 @Composable
 fun Screen5Profile(
     profileState: ProfileState,
