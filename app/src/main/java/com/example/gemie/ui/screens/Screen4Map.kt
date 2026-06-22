@@ -18,7 +18,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -33,14 +32,15 @@ import com.example.gemie.ui.components.GemieTextField
 import com.example.gemie.ui.theme.GemieTheme
 
 /**
- *  who: map screen
- *  what: holds the SavedGemsViewModel and feeds its gems list into the stateless content
- *  when: the user is on the Map tab
+ * who: map screen
+ * what: holds the SavedGemsViewModel and feeds its gems list into the stateless content
+ * when: the user is on the Map tab
  */
-
 @Composable
 fun Screen4Map(
     onGemClick: (String) -> Unit,
+    onNavigateToLeaderboard: () -> Unit = {},
+    onNavigateToProfile: () -> Unit = {},
     vm: com.example.gemie.ui.savedgems.SavedGemsViewModel = viewModel()
 ) {
     val gems by vm.gems.collectAsState()
@@ -49,39 +49,49 @@ fun Screen4Map(
         gems = gems,
         onGemClick = onGemClick,
         onCreateGem = { name -> vm.createGem(name) },
-        onAddReview = { gemId, review -> vm.addReview(gemId, review) }
+        onAddReview = { gemId, review -> vm.addReview(gemId, review) },
+        onNavigateToLeaderboard = onNavigateToLeaderboard,
+        onNavigateToProfile = onNavigateToProfile
     )
 }
 
 /**
- *  who: map screen
- *  what: lists all gems, lets the user add a review to a gem, and add a new gem via the FAB
- *  when: rendering the Map tab (stateless so it can be previewed)
+ * who: map screen
+ * what: lists all gems, lets the user add a review to a gem, and add a new gem via the FAB
+ * when: rendering the Map tab
  */
-
 @Composable
 fun MapContent(
     gems: List<SavedGem>,
     onGemClick: (String) -> Unit,
     onCreateGem: (String) -> Unit,
-    onAddReview: (String, String) -> Unit
+    onAddReview: (String, String) -> Unit,
+    onNavigateToLeaderboard: () -> Unit = {},
+    onNavigateToProfile: () -> Unit = {}
 ) {
-    // who: user; what: controls the "Add Gem" dialog; when: FAB tapped
     var showAddGemDialog by remember { mutableStateOf(false) }
-    // who: user; what: id of the gem being reviewed (null = dialog hidden); when: "Add Review" tapped
     var reviewTargetGemId by remember { mutableStateOf<String?>(null) }
-    // who: user; what: current search query used to filter gems by name; when: typing in the search bar
     var searchQuery by remember { mutableStateOf("") }
 
     val filteredGems = if (searchQuery.isBlank()) {
         gems
     } else {
-        gems.filter { it.destinationName.contains(searchQuery.trim(), ignoreCase = true) }
+        gems.filter {
+            it.destinationName.contains(searchQuery.trim(), ignoreCase = true)
+        }
     }
 
     Scaffold(
-        topBar = { GemieSearchBar(onSearch = { searchQuery = it }) },
-        bottomBar = { GemieBottomBar(isMap = true) },
+        topBar = {
+            GemieSearchBar(onSearch = { searchQuery = it })
+        },
+        bottomBar = {
+            GemieBottomBar(
+                isMap = true,
+                onNavigateToLeaderboard = onNavigateToLeaderboard,
+                onNavigateToProfile = onNavigateToProfile
+            )
+        },
         floatingActionButton = {
             FloatingActionButton(onClick = { showAddGemDialog = true }) {
                 Icon(
@@ -109,7 +119,7 @@ fun MapContent(
                             onGemClick(gem.id)
                         }
                     )
-                    // who: user; what: opens the add-review dialog for this gem; when: tapped
+
                     TextButton(onClick = { reviewTargetGemId = gem.id }) {
                         Text("Add Review")
                     }
@@ -120,6 +130,7 @@ fun MapContent(
 
     if (showAddGemDialog) {
         var gemName by remember { mutableStateOf("") }
+
         AlertDialog(
             onDismissRequest = { showAddGemDialog = false },
             title = { Text("Add Gem") },
@@ -152,6 +163,7 @@ fun MapContent(
     val targetGemId = reviewTargetGemId
     if (targetGemId != null) {
         var reviewText by remember { mutableStateOf("") }
+
         AlertDialog(
             onDismissRequest = { reviewTargetGemId = null },
             title = { Text("Add Review") },
@@ -183,7 +195,7 @@ fun MapContent(
     }
 }
 
-@Preview
+@Preview(showBackground = true)
 @Composable
 fun Screen4MapPreview() {
     GemieTheme {

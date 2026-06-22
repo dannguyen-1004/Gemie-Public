@@ -1,5 +1,8 @@
 package com.example.gemie.ui.screens
 
+import com.example.gemie.ui.viewmodels.ProfileState
+import com.example.gemie.models.User
+
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -44,21 +47,25 @@ data class ProfileGem(
 
 @Composable
 fun Screen5Profile(
+    profileState: ProfileState,
     onEditProfileClick: () -> Unit,
+    onLogoutClick: () -> Unit,
+    onNavigateToMap: () -> Unit = {},
+    onNavigateToLeaderboard: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
+    val user = (profileState as? ProfileState.Success)?.user
+
     val stats = listOf(
-        ProfileStat("Points", "128"),
-        ProfileStat("Gems", "12")
+        ProfileStat("Points", user?.points?.toString() ?: "0"),
+        ProfileStat("Gems", "0") // TODO: Query user's gems
     )
 
-    val badges = listOf(
-        "Foodie",
-        "Explorer",
-        "Campus",
-        "Discount Hunter",
-        "Cafe Lover"
-    )
+    val badges = if (user?.interests?.isNotEmpty() == true) {
+        user.interests
+    } else {
+        listOf("Newcomer")
+    }
 
     val recentGems = listOf(
         ProfileGem("Hidden Cafe", "Visited yesterday"),
@@ -79,8 +86,17 @@ fun Screen5Profile(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
+                GemieButton(
+                    text = "Logout",
+                    onClick = onLogoutClick
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
                 GemieBottomBar(
-                    isProfile = true
+                    isProfile = true,
+                    onNavigateToMap = onNavigateToMap,
+                    onNavigateToLeaderboard = onNavigateToLeaderboard
                 )
             }
         },
@@ -95,7 +111,10 @@ fun Screen5Profile(
             item {
                 Spacer(modifier = Modifier.height(24.dp))
 
-                ProfileHeader()
+                ProfileHeader(
+                    fullName = user?.fullName ?: "Loading...",
+                    username = if (user?.username?.isNotBlank() == true) "@${user.username}" else "@username"
+                )
 
                 Spacer(modifier = Modifier.height(24.dp))
 
@@ -137,7 +156,7 @@ fun Screen5Profile(
 }
 
 @Composable
-fun ProfileHeader() {
+fun ProfileHeader(fullName: String, username: String) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -149,7 +168,7 @@ fun ProfileHeader() {
         Spacer(modifier = Modifier.height(12.dp))
 
         Text(
-            text = "John Doe",
+            text = fullName,
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
             color = Color.Black
@@ -158,7 +177,7 @@ fun ProfileHeader() {
         Spacer(modifier = Modifier.height(4.dp))
 
         Text(
-            text = "@john1234",
+            text = username,
             fontSize = 14.sp,
             color = Color.Gray
         )
@@ -251,6 +270,10 @@ fun ProfileStatisticCard() {
 @Composable
 fun Screen5ProfilePreview() {
     GemieTheme {
-        Screen5Profile(onEditProfileClick = {})
+        Screen5Profile(
+            profileState = ProfileState.Success(User(fullName = "Preview User", username = "preview", points = 128)),
+            onEditProfileClick = {},
+            onLogoutClick = {}
+        )
     }
 }

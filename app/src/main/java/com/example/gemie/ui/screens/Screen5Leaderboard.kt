@@ -60,13 +60,20 @@ private val leaderboardEntries = listOf(
 )
 
 @Composable
-fun Screen5Leaderboard() {
+fun Screen5Leaderboard(
+    onNavigateToMap: () -> Unit = {},
+    onNavigateToProfile: () -> Unit = {}
+) {
     var selectedIndex by remember { mutableIntStateOf(0) }
     val selected = leaderboardEntries[selectedIndex]
 
     Scaffold(
         topBar = { GemieLeaderboardBar(isGlobalSelected = true) },
-        bottomBar = { GemieBottomBar(isLeaderboard = true) }
+        bottomBar = { GemieBottomBar(
+            isLeaderboard = true,
+            onNavigateToMap = onNavigateToMap,
+            onNavigateToProfile = onNavigateToProfile
+        ) }
     ) { padding ->
         Column(
             modifier = Modifier
