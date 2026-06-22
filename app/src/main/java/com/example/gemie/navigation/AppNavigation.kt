@@ -184,7 +184,11 @@ fun AppNavigation(
                 }
             }
 
+            val profileViewModel: ProfileViewModel = viewModel()
+            val profileState by profileViewModel.profileState.collectAsState()
+
             Screen5Profile(
+                profileState = profileState,
                 onEditProfileClick = { navController.navigate(EditProfileRoute) },
                 onLogoutClick = { authViewModel.signOut() },
                 onNavigateToMap = navigateToMap,
